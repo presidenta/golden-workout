@@ -81,9 +81,16 @@ const gfAccessGate = {
       const p = document.createElement('p');
       p.className = 'gf-access-closed__text';
       p.textContent = t.loginText;
+      // Регистрация одна на все проекты — в кабинете игры (владелец 18.12.2026); входят здесь тем же логином и паролем
+      const reg = document.createElement('a');
+      reg.href = 'https://game.coreviaflow.com/';
+      reg.target = '_blank';
+      reg.rel = 'noopener';
+      reg.className = 'gf-register';
+      reg.textContent = t.register;
       this.home = document.createComment('gfAccountCard');
       card.before(this.home);
-      inner.append(h, p, card);
+      inner.append(h, p, reg, card);
       box.append(inner);
       document.body.appendChild(box);
       this.loginNode = box;

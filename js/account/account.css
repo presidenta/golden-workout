@@ -160,3 +160,6 @@
 }
 .gf-login-gate__inner h2 { margin: 0; color: var(--gold-primary); font-size: 1.3rem; }
 .gf-login-gate__inner .gf-card { text-align: left; }
+
+/* «Зарегистрироваться» — общая регистрация в кабинете игры (сборка 46, 18.12.2026) */
+.gf-register { color: var(--gold-primary); font-weight: 700; text-align: center; }
