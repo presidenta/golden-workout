@@ -165,12 +165,8 @@ const gfPanel = {
 
     return gfEl('div', { class: 'gf-profile' },
       avatar,
-      gfEl('div', { class: 'gf-id' },
-        gfEl('div', { class: 'gf-eyebrow', text: t.eyebrow }),
-        gfEl('div', { class: 'gf-name', text: s.displayName || '—' }),
-        s.accountNo
-          ? gfEl('div', { class: 'gf-cabinet', text: `${t.cabinetNo} ${String(s.accountNo).padStart(9, '0')}` })
-          : null));
+      // «Имя • № N» и «← В главное меню» — один образец во всех приложениях (js/main-menu/)
+      gfEl('div', { class: 'gf-id' }, GFMainMenu.who(s.displayName || '—', s.accountNo, t.mainMenu)));
   },
 
   // Сохранение — строкой с огоньком; рядом две маленькие кнопки, не главные на экране
