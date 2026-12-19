@@ -8,6 +8,11 @@ const GF_MAIN_CABINET = 'https://game.coreviaflow.com/cabinet/';
 const GFMainMenu = {
   async go(e) {
     if (e) e.preventDefault();
+    const link = e && e.currentTarget;
+    if (link) {
+      link.classList.add('is-going'); // подсветка держится, пока берём пропуск; вернулись «назад» — гаснет
+      addEventListener('pageshow', () => link.classList.remove('is-going'), { once: true });
+    }
     let code = null;
     try { code = ((await gfAccount.request('/api/game/pass', {})) || {}).code || null; } catch (err) { /* без пропуска */ }
     location.href = code ? `${GF_MAIN_CABINET}#pass=${encodeURIComponent(code)}` : GF_MAIN_CABINET;
