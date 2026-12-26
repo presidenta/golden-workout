@@ -73,3 +73,7 @@
   background-size: 100% 1.5px;
 }
 .main-who__arrow { font-size: 1.1em; line-height: 1; }
+
+/* Экран без меню (вход, закрытый доступ): та же строка одна, по центру — выход есть везде (владелец 26.12.2026) */
+.main-exit { justify-content: center; width: fit-content; margin: 0 auto; padding: 8px 14px; }
+.main-exit .main-who__go { font-size: 14px; }

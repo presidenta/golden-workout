@@ -18,6 +18,18 @@ const GFMainMenu = {
     location.href = code ? `${GF_MAIN_CABINET}#pass=${encodeURIComponent(code)}` : GF_MAIN_CABINET;
   },
 
+  /** Строка «← В главное меню». */
+  line(label) {
+    return gfEl('span', { class: 'main-who__go' },
+      gfEl('span', { class: 'main-who__arrow', 'aria-hidden': 'true', text: '←' }),
+      gfEl('span', { text: label }));
+  },
+
+  /** Экран без меню (вход, закрытый доступ): выход — отдельной строкой. */
+  exit(label) {
+    return gfEl('a', { class: 'main-who main-exit', href: GF_MAIN_CABINET, onclick: (e) => this.go(e) }, this.line(label));
+  },
+
   /** «Имя • № N» / «← В главное меню» — ссылка целиком. */
   who(name, no, label) {
     return gfEl('a', { class: 'main-who', href: GF_MAIN_CABINET, 'aria-label': label, onclick: (e) => this.go(e) },
@@ -25,8 +37,6 @@ const GFMainMenu = {
         gfEl('span', { class: 'main-who__line' },
           gfEl('span', { class: 'main-who__name', text: name }),
           no ? gfEl('span', { class: 'main-who__no', text: `• № ${no}` }) : null),
-        gfEl('span', { class: 'main-who__go' },
-          gfEl('span', { class: 'main-who__arrow', 'aria-hidden': 'true', text: '←' }),
-          gfEl('span', { text: label }))));
+        this.line(label)));
   }
 };

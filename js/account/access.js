@@ -90,7 +90,7 @@ const gfAccessGate = {
       reg.textContent = t.register;
       this.home = document.createComment('gfAccountCard');
       card.before(this.home);
-      inner.append(h, p, reg, card);
+      inner.append(h, p, reg, card, GFMainMenu.exit(t.mainMenu)); // выход есть и с экрана входа (владелец 26.12.2026)
       box.append(inner);
       document.body.appendChild(box);
       this.loginNode = box;
@@ -140,6 +140,7 @@ const gfAccessGate = {
     const out = box.querySelector('.gf-access-closed__out');
     out.textContent = t.logout;
     out.addEventListener('click', () => gfAccount.logout());
+    box.querySelector('.gf-access-closed__card').append(GFMainMenu.exit(t.mainMenu));
     document.body.appendChild(box);
     this.node = box;
   },
